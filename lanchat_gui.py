@@ -1,25 +1,5 @@
 #!/usr/bin/env python3
-"""
-LAN Chat & File Sharing - desktop app (Tkinter)
-===============================================
-Same engine as lanchat.py (UDP discovery, TCP chat, file transfer): this file only
-adds a window. Keep it in the SAME folder as lanchat.py.
 
-    python lanchat_gui.py                   # asks for name / port in a small dialog
-    python lanchat_gui.py --name Quan       # no dialog
-
-Several instances on one PC: start it several times and give each a different
-name and TCP port (5000, 5001, ...). Offline test: broadcast address 127.255.255.255.
-
-How the GUI is connected to the engine
-  * The engine thinks it talks to a "console": QueueConsole.println()/live() do not draw
-    anything, they put events into a queue. The Tk main thread empties the queue every
-    100 ms (Tk widgets must only be touched from the main thread).
-  * Everything the user does becomes the same text commands as in the CLI (/chat Minh,
-    /send file, /status away, plain text = message) and is executed by ONE worker thread,
-    so messages keep their order and the window never freezes (e.g. while connecting).
-  * The user list is rebuilt from app.peers (under app.state lock) every 500 ms.
-"""
 import argparse
 import ipaddress
 import queue
