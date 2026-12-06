@@ -11,8 +11,8 @@ Pure Python standard library - nothing to install.
 ## Run
 
 ```bash
-python lanchat.py --name Quan                 # TCP port 5000, UDP port 9999
-python lanchat.py --name Minh --port 5002     # 2nd instance on the same PC
+python lanchat.py --name CEO                 # TCP port 5000, UDP port 9999
+python lanchat.py --name Phu --port 5002     # 2nd instance on the same PC
 ```
 
 | Option | Default | Meaning |
@@ -44,9 +44,9 @@ python lanchat.py --name Minh --port 5002     # 2nd instance on the same PC
 ## Test on ONE computer (no network needed)
 Open 3 terminals:
 ```bash
-python lanchat.py --name Quan --port 5001 --bcast 127.255.255.255
-python lanchat.py --name Minh --port 5002 --bcast 127.255.255.255 --downloads dl_minh
-python lanchat.py --name Huy  --port 5003 --bcast 127.255.255.255 --downloads dl_huy
+python lanchat.py --name Phuoc --port 5001 --bcast 127.255.255.255
+python lanchat.py --name CEO --port 5002 --bcast 127.255.255.255 --downloads dl_CEO
+python lanchat.py --name Phu  --port 5003 --bcast 127.255.255.255 --downloads dl_phu
 ```
 Automated test (starts real instances, ~55 s, 34 checks):
 ```bash
@@ -90,7 +90,7 @@ python.org Windows installer).
 
 ```bash
 python lanchat_gui.py                  # asks for name / TCP port / broadcast address
-python lanchat_gui.py --name Quan      # no dialog (same options as lanchat.py: --port, --bcast, ...)
+python lanchat_gui.py --name Phuoc      # no dialog (same options as lanchat.py: --port, --bcast, ...)
 ```
 On Windows you can also double-click `run_gui.bat`. Several windows on one PC: give each a different
 name and port (5000, 5001, ...); offline test: broadcast address `127.255.255.255`.
