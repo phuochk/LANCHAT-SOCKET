@@ -1,36 +1,5 @@
 #!/usr/bin/env python3
-"""
-LAN Chat & File Sharing (command line) - UDP discovery + TCP chat/file transfer
-===============================================================================
 
-Run (one instance per user):
-    python lanchat.py --name Quan
-    python lanchat.py --name Minh --port 5002          # 2nd instance, same PC
-
-Test on ONE machine without a network:
-    python lanchat.py --name Quan --port 5001 --bcast 127.255.255.255
-    python lanchat.py --name Minh --port 5002 --bcast 127.255.255.255
-
-Protocol summary (see README.md / the study guide for details)
---------------------------------------------------------------
-UDP (port 9999, text, one datagram):
-    HELLO|<name>|<tcp_port>|<status>        every 3 s  (status = online | away)
-    GOODBYE|<name>|<tcp_port>               on /quit   (optional fast "offline")
-
-TCP (header line ended by '\\n', then an optional binary body):
-    CHAT|<name>|<tcp_port>\\n                first frame of a CHAT connection
-    MSG|<length>\\n<utf-8 bytes>             one chat message (length in BYTES)
-    BYE|\\n                                 graceful close of a chat connection
-
-    FILE|<sender>|<quoted filename>|<size>\\n   first frame of a FILE connection
-    READY|\\n  /  ERR|<reason>\\n              receiver -> sender, only AFTER the user typed /accept
-                                         (no accept = no bytes: ERR|Rejected / ERR|No answer)
-    <size raw bytes>
-    OK|<size>\\n  /  ERR|<reason>\\n           receiver -> sender, after the bytes
-
-Threads: main (keyboard) | UDP broadcaster | UDP listener | TCP acceptor |
-         one receiver per TCP connection | one sender per file transfer.
-"""
 import argparse
 import atexit
 import codecs
