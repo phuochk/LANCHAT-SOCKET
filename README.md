@@ -11,7 +11,7 @@ Pure Python standard library - nothing to install.
 ## Run
 
 ```bash
-python lanchat.py --name CEO                 # TCP port 5000, UDP port 9999
+python lanchat.py --name Phuoc                 # TCP port 5000, UDP port 9999
 python lanchat.py --name Phu --port 5002     # 2nd instance on the same PC
 ```
 
@@ -45,8 +45,8 @@ python lanchat.py --name Phu --port 5002     # 2nd instance on the same PC
 Open 3 terminals:
 ```bash
 python lanchat.py --name Phuoc --port 5001 --bcast 127.255.255.255
-python lanchat.py --name CEO --port 5002 --bcast 127.255.255.255 --downloads dl_CEO
-python lanchat.py --name Phu  --port 5003 --bcast 127.255.255.255 --downloads dl_phu
+python lanchat.py --name Phu --port 5002 --bcast 127.255.255.255 --downloads dl_minh
+python lanchat.py --name Thanh  --port 5003 --bcast 127.255.255.255 --downloads dl_huy
 ```
 Automated test (starts real instances, ~55 s, 34 checks):
 ```bash
@@ -83,28 +83,28 @@ Shared data (peers, connections, history, unread) is protected by one `RLock`; s
 - `README.md` - this file
 
 ## Desktop app (GUI) - `lanchat_gui.py`
-Same engine as the command-line version, with a window: online-user list (green = online,
-amber = away, `[2 new]` = unread), chat area, input box, progress bars for file transfers,
-status drop-down, **Send file...** and **Leave chat** buttons. Needs Tkinter (included in the
-python.org Windows installer).
+Same engine as the command-line version, in a dark "black + electric blue" window: header with the
+HCMUS logo and a blue gradient line, user cards with avatars / status dots / unread badges (click to
+chat), chat bubbles (yours on the right in blue), progress cards for file transfers, a dark
+accept/decline dialog for incoming files, status switch (Online / Away) and a **Network info** button.
+Needs Tkinter (included in the python.org Windows installer). Text commands (`/list`, `/chat`, `/send`,
+`/accept`, ...) still work in the input box.
 
 ```bash
-python lanchat_gui.py                  # asks for name / TCP port / broadcast address
-python lanchat_gui.py --name Phuoc      # no dialog (same options as lanchat.py: --port, --bcast, ...)
+python lanchat_gui.py                  # start-up dialog: name / TCP port / broadcast / other PC's IP
+python lanchat_gui.py --name Phuoc      # no dialog (same options as lanchat.py: --port, --peer, ...)
 ```
 On Windows you can also double-click `run_gui.bat`. Several windows on one PC: give each a different
-name and port (5000, 5001, ...); offline test: broadcast address `127.255.255.255`.
-Double-click a user to chat. Text commands (`/list`, `/chat`, `/send`, `/status`, `/leave`) still work in the input box.
+name and port (5000, 5001, ...).
+
+**HCMUS logo:** save the official logo as `hcmus_logo.png` in the same folder as `lanchat_gui.py`. It is used in the header, the
+start-up dialog and as the window icon. Without the file a text badge "HCMUS" is shown instead.
 
 ### Make a standalone .exe (optional, Windows)
 ```bash
 py -m pip install pyinstaller
-py -m PyInstaller --onefile --windowed --name LANChat lanchat_gui.py
+py -m PyInstaller --onefile --windowed --clean --name LANChat --add-data "hcmus_logo.png;." lanchat_gui.py
 ```
-The program appears as `dist\LANChat.exe` (run the command in the folder that contains both .py files).
-Windows Firewall asks for permission the first time - choose *Allow access*. Antivirus tools sometimes
-flag `--onefile` executables; if so use `--onedir` instead.
-
 ## File safety
 - **Nothing is saved without consent.** An incoming file creates an *offer* (`File offer #1 from Quan (192.168.2.13): "photo.jpg" (2.4 MB)`). The sender transmits no data and no file or `.part` is created until the receiver types `/accept` (GUI: Yes; the dialog defaults to **No**). `/reject` or no answer within 60 s cancels it and the sender is told.
 - Risky types (`.exe .msi .bat .cmd .ps1 .vbs .js .jar .lnk .dll .apk .sh .py ...`) trigger an extra malware warning.
