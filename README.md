@@ -45,8 +45,8 @@ python lanchat.py --name Phu --port 5002     # 2nd instance on the same PC
 Open 3 terminals:
 ```bash
 python lanchat.py --name Phuoc --port 5001 --bcast 127.255.255.255
-python lanchat.py --name Phu --port 5002 --bcast 127.255.255.255 --downloads dl_minh
-python lanchat.py --name Thanh  --port 5003 --bcast 127.255.255.255 --downloads dl_huy
+python lanchat.py --name Phu --port 5002 --bcast 127.255.255.255 --downloads dl_Phu
+python lanchat.py --name Thanh  --port 5003 --bcast 127.255.255.255 --downloads dl_Thanh
 ```
 Automated test (starts real instances, ~55 s, 34 checks):
 ```bash
